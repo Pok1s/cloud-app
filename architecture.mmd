@@ -1,0 +1,12 @@
+C4Container
+title "cloud-app - Diagram C4 (Level 2)"
+
+System_Boundary(cloudapp, "cloud-app", "Aplikacja 3-warstwowa (Presentation / Application / Data)") {
+  Container(web, "Frontend", "React 19", "Widoki list i szczegolow, formularze CRUD")
+  Container(api, "Backend API", "Node.js 24 + Express", "Walidacja, autoryzacja, REST CRUD")
+  ContainerDb(db, "Database", "Azure SQL Database", "Trwa dane aplikacji")
+}
+
+Rel(web, api, "Wywoluje API", "HTTPS", "443")
+Rel(api, db, "Odczyt i zapis danych", "TDS (SQL)", "1433")
+
