@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cloud-app</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 40px; }
+      code { background: #f3f3f3; padding: 2px 6px; border-radius: 4px; }
+      .box { border: 1px solid #ddd; padding: 16px; border-radius: 10px; margin-top: 12px; max-width: 720px; }
+    </style>
+  </head>
+  <body>
+    <h1>cloud-app</h1>
+    <div class="box">
+      <b>Backend health:</b>
+      <div id="health">loading...</div>
+    </div>
+
+    <script>
+      async function loadHealth() {
+        try {
+          const r = await fetch('http://localhost:3001/api/health');
+          const data = await r.json();
+          document.getElementById('health').textContent = JSON.stringify(data);
+        } catch (e) {
+          document.getElementById('health').textContent = 'error';
+        }
+      }
+      loadHealth();
+    </script>
+  </body>
+</html>
+
